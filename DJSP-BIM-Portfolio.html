@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darren Jay S. Pereda — BIM Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --bg2: #11111a; --bg3: #181825;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.13);
+    --accent: #00e5c3; --accent2: #0084ff;
+    --text: #f0f0f5; --muted: #888899; --faint: #444455; --card: #14141e;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 5vw; background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 5vw 5rem; position: relative; overflow: hidden; }
+  .hero-grid-bg { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(0,229,195,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,195,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-glow { position: absolute; top: 20%; left: 60%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,132,255,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-glow2 { position: absolute; bottom: 10%; left: 10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,229,195,0.06) 0%, transparent 70%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(0,229,195,0.3); background: rgba(0,229,195,0.05); color: var(--accent); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 2rem; animation: fadeUp 0.6s ease both; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.03em; animation: fadeUp 0.7s 0.1s ease both; }
+  h1 span { color: var(--accent); }
+  .hero-sub { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); max-width: 600px; margin: 1.5rem 0 2.5rem; font-weight: 300; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #000; font-weight: 500; font-size: 0.9rem; padding: 0.8rem 1.75rem; border-radius: 8px; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,195,0.3); }
+  .btn-outline { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border2); color: var(--text); font-weight: 400; font-size: 0.9rem; padding: 0.8rem 1.75rem; border-radius: 8px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(0,229,195,0.05); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; animation: fadeUp 0.7s 0.4s ease both; flex-wrap: wrap; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--text); }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 5vw; }
+  .section-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+  h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .section-lead { color: var(--muted); max-width: 580px; font-size: 1.05rem; font-weight: 300; margin-bottom: 3.5rem; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-box { width: 100%; aspect-ratio: 4/5; background: var(--bg3); border: 1px solid var(--border2); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .about-img-box svg { width: 64px; height: 64px; opacity: 0.2; }
+  .about-img-box span { color: var(--faint); font-size: 0.85rem; margin-top: 1rem; display: block; text-align: center; }
+  .about-badge-float { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--card); border: 1px solid var(--border2); border-radius: 12px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+  .badge-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,229,195,0.1); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.25rem; }
+  .badge-text { font-size: 0.75rem; color: var(--muted); }
+  .badge-value { font-weight: 500; font-size: 0.9rem; color: var(--text); }
+  .about-text h3 { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; }
+  .about-text p { color: var(--muted); font-weight: 300; margin-bottom: 1rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag { font-size: 0.78rem; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border2); color: var(--muted); background: var(--bg3); }
+
+  /* PROJECTS */
+  .projects-bg { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { border-color: rgba(0,229,195,0.3); transform: translateY(-4px); }
+  .project-img { width: 100%; aspect-ratio: 16/9; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--faint); border-bottom: 1px solid var(--border); position: relative; }
+  .project-img-label { position: absolute; top: 1rem; left: 1rem; background: rgba(0,0,0,0.6); border: 1px solid var(--border2); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding: 4px 10px; border-radius: 100px; }
+  .project-img-country { position: absolute; top: 1rem; right: 1rem; font-size: 0.7rem; color: var(--muted); background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 100px; border: 1px solid var(--border); }
+  .project-body { padding: 1.5rem; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .project-desc { color: var(--muted); font-size: 0.875rem; font-weight: 300; margin-bottom: 1.25rem; }
+  .project-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .project-tag { font-size: 0.7rem; padding: 3px 10px; border-radius: 100px; background: rgba(0,229,195,0.08); color: var(--accent); border: 1px solid rgba(0,229,195,0.2); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+  .skill-group-title { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .skill-item { margin-bottom: 1rem; }
+  .skill-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text); margin-bottom: 6px; }
+  .skill-pct { color: var(--muted); font-size: 0.78rem; }
+  .skill-bar { height: 4px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.5s cubic-bezier(0.4,0,0.2,1); }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date { font-size: 0.82rem; color: var(--muted); padding-top: 4px; line-height: 1.6; }
+  .exp-role { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .exp-company { color: var(--accent); font-size: 0.88rem; margin-bottom: 0.75rem; }
+  .exp-bullets { color: var(--muted); font-size: 0.875rem; font-weight: 300; padding-left: 1.25rem; margin-bottom: 1rem; }
+  .exp-bullets li { margin-bottom: 0.4rem; }
+  .exp-skills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+  /* CERTIFICATIONS */
+  .certs-bg { background: var(--bg2); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: rgba(0,229,195,0.3); }
+  .cert-icon { width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; background: rgba(0,229,195,0.1); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.25rem; }
+  .cert-name { font-weight: 500; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+  .cert-year { margin-top: 0.5rem; font-size: 0.72rem; color: var(--accent); border: 1px solid rgba(0,229,195,0.2); background: rgba(0,229,195,0.05); display: inline-block; padding: 2px 8px; border-radius: 100px; }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+  .achievement-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; text-align: center; }
+  .achievement-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .achievement-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; }
+
+  /* EDUCATION */
+  .edu-card { display: flex; gap: 1.25rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; max-width: 560px; }
+  .edu-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: rgba(0,229,195,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+  .edu-school { color: var(--accent); font-size: 0.88rem; margin-bottom: 0.2rem; }
+  .edu-location { color: var(--muted); font-size: 0.82rem; }
+  .edu-year { margin-top: 0.5rem; font-size: 0.72rem; color: var(--accent); border: 1px solid rgba(0,229,195,0.2); background: rgba(0,229,195,0.05); display: inline-block; padding: 2px 8px; border-radius: 100px; }
+
+  /* CONTACT */
+  .contact-bg { background: var(--bg2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info p { color: var(--muted); font-weight: 300; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text); transition: border-color 0.2s; }
+  .contact-link:hover { border-color: rgba(0,229,195,0.4); }
+  .contact-link-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,229,195,0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.1rem; flex-shrink: 0; }
+  .contact-link-text { font-size: 0.9rem; }
+  .contact-link-sub { font-size: 0.78rem; color: var(--muted); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.8rem; color: var(--muted); }
+  .form-group input, .form-group textarea { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus { border-color: rgba(0,229,195,0.5); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* FOOTER */
+  footer { padding: 2rem 5vw; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 800; color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-stats { gap: 2rem; }
+    nav .nav-links { display: none; }
+    .about-badge-float { position: static; margin-top: 1.5rem; display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DJP.BIM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>Darren Jay<br>S. Pereda<span>.</span></h1>
+    <p class="hero-sub">Results-driven BIM Specialist with 8+ years of expertise in Revit-based BIM workflows — proficient in multi-disciplinary coordination across AR, ID, ST, and MEP, with a strong specialization in Interior Design modeling and documentation.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Disciplines (AR, ID, ST, MEP)</div>
+      </div>
+      <div>
+        <div class="stat-num">LOD<span> 500</span></div>
+        <div class="stat-label">Maximum Detail Level</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img-box">
+        <!-- PHOTO PLACEHOLDER: Replace this block with your actual photo tag -->
+        <!-- Example: <img src="photo.jpg" alt="Darren Jay S. Pereda" style="width:100%;height:100%;object-fit:cover;"> -->
+        <div style="text-align:center; padding: 2rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px;opacity:0.2;display:block;margin:0 auto 1rem;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="color:var(--faint);font-size:0.8rem;">Upload your photo here<br><small>Replace with &lt;img&gt; tag</small></span>
+        </div>
+      </div>
+      <div class="about-badge-float">
+        <div class="badge-icon">🏗️</div>
+        <div>
+          <div class="badge-value">Revit Specialist</div>
+          <div class="badge-text">AR · ID · ST · MEP</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About Me</div>
+      <h3>End-to-End BIM Solutions,<br>LOD 100 to 500</h3>
+      <p>I'm a dedicated BIM Specialist with 8+ years of experience delivering intelligent, coordinated, and data-rich models for international and local projects. My work bridges design intent and construction reality across Architectural, Interior Design, Structural, and MEP disciplines.</p>
+      <p>Experienced in end-to-end BIM solutions — from clash coordination and construction documentation to QA/QC — I leverage Dynamo and pyRevit scripting to automate repetitive tasks, streamline workflows, and significantly improve project efficiency and model consistency.</p>
+      <p>Based in Pampanga, Philippines, I've contributed to landmark commercial, industrial, and hospitality developments across Australia, UAE, and the Philippines.</p>
+      <div class="about-tags">
+        <span class="tag">Revit</span>
+        <span class="tag">Navisworks</span>
+        <span class="tag">AutoCAD</span>
+        <span class="tag">BIM 360 / ACC</span>
+        <span class="tag">Dynamo</span>
+        <span class="tag">pyRevit</span>
+        <span class="tag">LOD 100–500</span>
+        <span class="tag">Interior Design BIM</span>
+        <span class="tag">Clash Detection</span>
+        <span class="tag">QA/QC</span>
+        <span class="tag">Scan-to-BIM</span>
+        <span class="tag">3D Modeling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-bg">
+  <div class="section-tag">Projects</div>
+  <h2>Project Experience</h2>
+  <p class="section-lead">International and local BIM projects spanning commercial, hospitality, industrial, and infrastructure sectors across Australia, UAE, and the Philippines.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-img">🏙️
+        <div class="project-img-label">Commercial</div>
+        <div class="project-img-country">🇦🇺 Australia</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">The Shard</div>
+        <div class="project-desc">High-rise commercial development in Australia. Delivered multi-discipline Revit BIM models covering Architectural and Interior Design scopes with coordinated construction documentation.</div>
+        <div class="project-meta">
+          <span class="project-tag">Revit AR</span>
+          <span class="project-tag">Interior Design</span>
+          <span class="project-tag">CD Production</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🛒
+        <div class="project-img-label">Mixed Use</div>
+        <div class="project-img-country">🇦🇺 Australia</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">The Market</div>
+        <div class="project-desc">Large-scale mixed-use development in Australia. Contributed to Revit-based BIM coordination across architectural and interior design disciplines with LOD 400 deliverables.</div>
+        <div class="project-meta">
+          <span class="project-tag">Revit</span>
+          <span class="project-tag">LOD 400</span>
+          <span class="project-tag">Model Coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🏨
+        <div class="project-img-label">Hospitality</div>
+        <div class="project-img-country">🇦🇪 UAE</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Chedi — UAE</div>
+        <div class="project-desc">Luxury hospitality project in the UAE. Managed Interior Design BIM deliverables and coordinated with structural and MEP teams for clash-free model handover.</div>
+        <div class="project-meta">
+          <span class="project-tag">Interior Design BIM</span>
+          <span class="project-tag">Revit ID</span>
+          <span class="project-tag">Clash Detection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🌿
+        <div class="project-img-label">Hospitality</div>
+        <div class="project-img-country">🇦🇪 UAE</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Ghaf Woods — UAE</div>
+        <div class="project-desc">Eco-resort development in the UAE. Delivered full Revit BIM models for architectural and interior scopes, supporting construction documentation and QA/QC processes.</div>
+        <div class="project-meta">
+          <span class="project-tag">Revit AR</span>
+          <span class="project-tag">QA/QC</span>
+          <span class="project-tag">Documentation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🏗️
+        <div class="project-img-label">Commercial</div>
+        <div class="project-img-country">🇦🇪 UAE</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">DG2 & D3 — UAE</div>
+        <div class="project-desc">Commercial development projects in Dubai. Multi-discipline BIM coordination covering architectural, interior design, and structural scope with full LOD compliance.</div>
+        <div class="project-meta">
+          <span class="project-tag">Multi-discipline</span>
+          <span class="project-tag">LOD Compliance</span>
+          <span class="project-tag">BIM Coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🏢
+        <div class="project-img-label">Commercial</div>
+        <div class="project-img-country">🇵🇭 Philippines</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Greenbelt — Manila</div>
+        <div class="project-desc">Premier commercial complex in Manila. Contributed to BIM modeling and coordination for interior design and architectural deliverables in a fast-paced design environment.</div>
+        <div class="project-meta">
+          <span class="project-tag">Revit</span>
+          <span class="project-tag">Interior Design</span>
+          <span class="project-tag">Manila</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🏙️
+        <div class="project-img-label">High Rise</div>
+        <div class="project-img-country">🇵🇭 Philippines</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Mace 2 Tower — BGC</div>
+        <div class="project-desc">High-rise tower in Bonifacio Global City. Delivered BIM models for architectural and interior design disciplines, supporting coordinated construction documentation.</div>
+        <div class="project-meta">
+          <span class="project-tag">Revit AR/ID</span>
+          <span class="project-tag">High Rise</span>
+          <span class="project-tag">BGC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🏭
+        <div class="project-img-label">Industrial</div>
+        <div class="project-img-country">🇵🇭 Philippines</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Santeh Feeds Plantation — Davao del Sur</div>
+        <div class="project-desc">Large industrial plantation facility. Produced site layouts, facility plans, and construction drawing sets for warehouse, admin, and infrastructure works using 2D/3D BIM tools.</div>
+        <div class="project-meta">
+          <span class="project-tag">Industrial BIM</span>
+          <span class="project-tag">Site Layout</span>
+          <span class="project-tag">Infrastructure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">🌾
+        <div class="project-img-label">Industrial</div>
+        <div class="project-img-country">🇵🇭 Philippines</div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Pet One Plantation — Bulacan & Warehouse Stacking — Tarlac</div>
+        <div class="project-desc">Industrial facilities across Bulacan and Tarlac. Developed detailed facility BIM models and coordinated construction documentation for manufacturing and storage structures.</div>
+        <div class="project-meta">
+          <span class="project-tag">Warehouse BIM</span>
+          <span class="project-tag">2D/3D Models</span>
+          <span class="project-tag">As-Built Docs</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Skills & Software</div>
+  <h2>Technical Expertise</h2>
+  <p class="section-lead">Deep proficiency across the full BIM technology stack — authoring, coordination, automation, and documentation.</p>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">BIM Software</div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Revit (Architecture)</span><span class="skill-pct">97%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Revit (Interior Design)</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Revit (MEP)</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Navisworks</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>AutoCAD</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">BIM Processes</div>
+      <div class="skill-item">
+        <div class="skill-header"><span>LOD 100–500</span><span class="skill-pct">98%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:98%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Clash Detection</span><span class="skill-pct">93%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Model Coordination</span><span class="skill-pct">94%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:94%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>QA/QC</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>BIM 360 / ACC</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Modeling</div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Architectural Modeling</span><span class="skill-pct">97%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Interior Design Modeling</span><span class="skill-pct">96%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:96%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>3D Modeling</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Scan-to-BIM</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Construction Drawings</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Automation</div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Dynamo</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>pyRevit</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>Workflow Automation</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>As-Built Documentation</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span>MS Office</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Work Experience</div>
+  <h2>Career History</h2>
+  <p class="section-lead">Progressive BIM career across AEC firms — from drafting and modeling to full BIM coordination and automation.</p>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-date">June 2024 — Present</div>
+      <div>
+        <div class="exp-role">BIM Modeler</div>
+        <div class="exp-company">Aidea Inc. — Pampanga, Philippines</div>
+        <ul class="exp-bullets">
+          <li>Developed and managed Revit-based BIM models across Architectural, Interior Design, Structural, and MEP disciplines with a strong focus on Interior Design deliverables.</li>
+          <li>Produced coordinated models and LOD 100–500 construction documentation, ensuring compliance with project and client standards.</li>
+          <li>Collaborated with multidisciplinary teams to resolve clashes and improve model coordination, enhancing overall project efficiency.</li>
+          <li>Applied Dynamo and pyRevit scripting to automate repetitive tasks, streamline workflows, and improve model accuracy and consistency.</li>
+          <li>Contributed to BIM standards and coordination strategies, resulting in approximately 20% improvement in project delivery efficiency.</li>
+        </ul>
+        <div class="exp-skills">
+          <span class="tag">Revit AR/ID/ST/MEP</span><span class="tag">Dynamo</span><span class="tag">pyRevit</span><span class="tag">LOD 100–500</span><span class="tag">Clash Detection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Feb 2022 — May 2024</div>
+      <div>
+        <div class="exp-role">Senior Technical Draftsman</div>
+        <div class="exp-company">Santeh Feeds Co. — Bulacan, Philippines</div>
+        <ul class="exp-bullets">
+          <li>Led the preparation of detailed site layouts and facility plans for industrial and manufacturing projects.</li>
+          <li>Delivered complete construction drawing sets for warehouses, admin buildings, and infrastructure works.</li>
+          <li>Managed revisions and as-built documentation, ensuring accuracy throughout the project lifecycle.</li>
+          <li>Developed 2D/3D models and process flow diagrams to support operational efficiency and planning.</li>
+        </ul>
+        <div class="exp-skills">
+          <span class="tag">AutoCAD</span><span class="tag">2D/3D Modeling</span><span class="tag">As-Built Docs</span><span class="tag">Site Layout</span><span class="tag">Facility Plans</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jan 2018 — Feb 2022</div>
+      <div>
+        <div class="exp-role">Junior Technical Draftsman</div>
+        <div class="exp-company">Santeh Feeds Co. — Bulacan, Philippines</div>
+        <ul class="exp-bullets">
+          <li>Translated sketches, site instructions, and engineering concepts into accurate CAD drawings and BIM models.</li>
+          <li>Produced 2D and 3D models for mechanical components and fabrication drawings.</li>
+          <li>Supported engineering and production teams with detailed and coordinated technical documentation.</li>
+        </ul>
+        <div class="exp-skills">
+          <span class="tag">AutoCAD</span><span class="tag">CAD Drafting</span><span class="tag">BIM Modeling</span><span class="tag">Fabrication Drawings</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">June 2016 — March 2017</div>
+      <div>
+        <div class="exp-role">Draftsman</div>
+        <div class="exp-company">Multiplas Co. — Manila, Philippines</div>
+        <ul class="exp-bullets">
+          <li>Created conceptual sketches and technical drawings for product and project development.</li>
+          <li>Developed 2D and 3D models for visualization and design refinement.</li>
+          <li>Ensured drawing accuracy and compliance with project specifications and standards.</li>
+        </ul>
+        <div class="exp-skills">
+          <span class="tag">Technical Drawing</span><span class="tag">2D/3D Models</span><span class="tag">Visualization</span><span class="tag">Sketching</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="certs-bg">
+  <div class="section-tag">Certifications</div>
+  <h2>Professional Credentials</h2>
+  <p class="section-lead">Add your certifications here — Autodesk, BIM standards, or other professional credentials you hold.</p>
+
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Autodesk Certified User — Revit</div>
+        <div class="cert-issuer">Autodesk</div>
+        <div class="cert-year">Add Year</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📜</div>
+      <div>
+        <div class="cert-name">BIM Coordination Certificate</div>
+        <div class="cert-issuer">Add Issuer</div>
+        <div class="cert-year">Add Year</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Dynamo for Revit — Automation</div>
+        <div class="cert-issuer">Add Issuer</div>
+        <div class="cert-year">Add Year</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📜</div>
+      <div>
+        <div class="cert-name">Add Your Certification Here</div>
+        <div class="cert-issuer">Issuing Organization</div>
+        <div class="cert-year">Year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-tag">Project Achievements</div>
+  <h2>Impact by the Numbers</h2>
+  <p class="section-lead">Quantifiable outcomes from BIM coordination, automation, and multi-discipline project delivery.</p>
+
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-num">20<span style="font-size:1.5rem">%</span></div>
+      <div class="achievement-label">Improvement in Project Delivery Efficiency</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">LOD<span style="font-size:1.5rem"> 500</span></div>
+      <div class="achievement-label">Maximum BIM Detail Level Achieved</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">4</div>
+      <div class="achievement-label">Disciplines Coordinated (AR, ID, ST, MEP)</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">7<span style="font-size:1.5rem">+</span></div>
+      <div class="achievement-label">International Projects Delivered</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">2</div>
+      <div class="achievement-label">Automation Tools Mastered (Dynamo + pyRevit)</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-num">8<span style="font-size:1.5rem">+</span></div>
+      <div class="achievement-label">Years of BIM Experience</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag">Education</div>
+  <h2>Academic Background</h2>
+  <p class="section-lead">Foundation in visual design and technology that supports professional BIM practice.</p>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">ICT Major in Visual Graphic Design</div>
+      <div class="edu-school">Next Generation Technological College</div>
+      <div class="edu-location">Plaridel, Bulacan, Philippines</div>
+      <div class="edu-year">2014 – 2016</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="section-tag">Contact</div>
+  <h2>Let's Work Together</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Open to new BIM opportunities — local and international. Whether you're a recruiter, project owner, or fellow BIM professional, I'd love to connect and discuss how I can contribute to your next project.</p>
+      <div class="contact-links">
+        <a href="mailto:mrwarthog3@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <div class="contact-link-text">mrwarthog3@gmail.com</div>
+            <div class="contact-link-sub">Email — preferred</div>
+          </div>
+        </a>
+        <a href="tel:+639335422622" class="contact-link">
+          <div class="contact-link-icon">📱</div>
+          <div>
+            <div class="contact-link-text">+63 933 542 2622</div>
+            <div class="contact-link-sub">Mobile / WhatsApp</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          <div>
+            <div class="contact-link-text">LinkedIn Profile</div>
+            <div class="contact-link-sub">Add your LinkedIn URL here</div>
+          </div>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <div class="contact-link-icon">📍</div>
+          <div>
+            <div class="contact-link-text">Pampanga, Philippines</div>
+            <div class="contact-link-sub">Open to local & remote / international work</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Smith">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@company.com">
+        </div>
+        <div class="form-group">
+          <label>Company / Organization</label>
+          <input type="text" placeholder="AEC Firm Ltd.">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project or opportunity..."></textarea>
+        </div>
+        <button class="btn-primary" style="align-self:flex-start;" onclick="alert('To enable this form, sign up free at formspree.io and replace the form action with your Formspree endpoint.')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DJP.BIM</div>
+  <p>© 2026 Darren Jay S. Pereda — BIM Specialist</p>
+  <p style="font-size:0.78rem; color: var(--faint);">Pampanga, Philippines</p>
+</footer>
+
+<script>
+  const fills = document.querySelectorAll('.skill-fill');
+  fills.forEach(f => {
+    const w = f.style.width;
+    f.style.width = '0';
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { f.style.width = w; io.unobserve(f); }
+    }, { threshold: 0.1 });
+    io.observe(f);
+  });
+</script>
+
+</body>
+</html>
