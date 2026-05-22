@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BIM Knowledge & Skills</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2044;
+    --blue-deep: #1a3a6e;
+    --blue-core: #1e5db8;
+    --blue-bright: #2f80ed;
+    --blue-glow: #5ba4f5;
+    --blue-pale: #a8c8f8;
+    --accent: #00c6d7;
+    --accent-dim: #007b88;
+    --steel: #c8d8f0;
+    --muted: #7a9ac0;
+    --text: #e8f0ff;
+    --text-dim: #a0b8d8;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(100,160,255,0.15);
+    --card-hover: rgba(255,255,255,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Grid background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(47,128,237,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,128,237,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Glow orb ── */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,93,184,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+  }
+
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue-glow);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--accent); }
+  .nav-back svg { width: 16px; height: 16px; }
+
+  .nav-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--steel);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-glow); }
+
+  /* ── Main wrapper ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0,198,215,0.1);
+    border: 1px solid rgba(0,198,215,0.25);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--blue-glow); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── Section titles ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 2.5rem;
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  section { margin-bottom: 5rem; }
+
+  /* ── BIM Workflow ── */
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--card-border);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .workflow-step {
+    background: var(--navy-mid);
+    padding: 1.6rem 1.4rem;
+    position: relative;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .workflow-step:hover { background: var(--card-hover); }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgba(47,128,237,0.2);
+    line-height: 1;
+    margin-bottom: 0.7rem;
+  }
+  .step-icon {
+    font-size: 22px;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-pale);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .step-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,198,215,0.08);
+    border: 1px solid rgba(0,198,215,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── Software Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .skill-card:hover {
+    border-color: rgba(100,160,255,0.35);
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+
+  .skill-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .skill-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-orange { background: rgba(255,140,0,0.12); }
+  .icon-blue   { background: rgba(47,128,237,0.12); }
+  .icon-red    { background: rgba(210,40,40,0.12); }
+  .icon-green  { background: rgba(30,180,100,0.12); }
+  .icon-purple { background: rgba(140,80,220,0.12); }
+  .icon-teal   { background: rgba(0,198,215,0.12); }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .skill-category {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .skill-bar-wrap {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .skill-bar-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--blue-core), var(--blue-glow));
+    transition: width 1s ease;
+  }
+  .skill-pct {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue-glow);
+    min-width: 32px;
+    text-align: right;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.75rem;
+  }
+  .skill-tag {
+    font-size: 11px;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  /* ── LOD / Standards ── */
+  .lod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .lod-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.3rem 1rem;
+    text-align: center;
+    transition: border-color 0.25s, background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .lod-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .lod100::before { background: #4a9df8; }
+  .lod200::before { background: #2f80ed; }
+  .lod300::before { background: #00c6d7; }
+  .lod350::before { background: #00a8b5; }
+  .lod400::before { background: #1eaf6a; }
+  .lod500::before { background: #0d8750; }
+
+  .lod-card:hover {
+    border-color: rgba(100,160,255,0.35);
+    background: var(--card-hover);
+  }
+
+  .lod-level {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+  .lod-name {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .lod-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* Standards table */
+  .std-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .std-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.3rem 1.4rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .std-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(100,160,255,0.3);
+  }
+  .std-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    background: rgba(30,93,184,0.25);
+    color: var(--blue-pale);
+    border: 1px solid rgba(47,128,237,0.25);
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .std-content {}
+  .std-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .std-detail {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* ── Footer ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a {
+    color: var(--blue-glow);
+    text-decoration: none;
+  }
+  footer a:hover { color: var(--accent); }
+
+  /* ── Scroll-in animation ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    main { padding: 2.5rem 1.2rem 4rem; }
+    .workflow-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <a class="nav-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    Back to Portfolio
+  </a>
+  <span class="nav-title">BIM Knowledge</span>
+  <ul class="nav-links">
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#standards">Standards & LOD</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ── Hero ── -->
+  <div class="hero fade-in">
+    <span class="hero-tag">Building Information Modeling</span>
+    <h1>BIM <span>Workflow</span>, Knowledge<br>& Skills</h1>
+    <p class="hero-sub">
+      A structured overview of BIM methodology, software proficiency,
+      and industry standards applied across project lifecycles.
+    </p>
+  </div>
+
+  <!-- ── Section 1: BIM Workflow ── -->
+  <section id="workflow">
+    <div class="section-header fade-in">
+      <span class="section-num">01</span>
+      <h2>BIM Workflow</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="workflow-grid fade-in">
+
+      <div class="workflow-step">
+        <div class="step-num">01</div>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Project Brief & BEP</div>
+        <div class="step-desc">Establishing Employer Information Requirements (EIR) and drafting the BIM Execution Plan (BEP) with project goals, roles, and deliverables.</div>
+        <span class="step-tag">Pre-Construction</span>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">02</div>
+        <span class="step-icon">🏗️</span>
+        <div class="step-title">Model Authoring</div>
+        <div class="step-desc">Discipline-specific modeling (Architecture, Structure, MEP) with correct LOD, object parameters, and classification coding.</div>
+        <span class="step-tag">Design</span>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">03</div>
+        <span class="step-icon">🔗</span>
+        <div class="step-title">Coordination & Clash</div>
+        <div class="step-desc">Federated model review, clash detection using Navisworks, issue tracking and resolution across all disciplines.</div>
+        <span class="step-tag">Coordination</span>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">04</div>
+        <span class="step-icon">📊</span>
+        <div class="step-title">Data Extraction</div>
+        <div class="step-desc">Generating accurate quantity take-offs, schedules, and material lists directly from the model for cost estimation and procurement.</div>
+        <span class="step-tag">Analysis</span>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">05</div>
+        <span class="step-icon">🏛️</span>
+        <div class="step-title">Construction & 4D</div>
+        <div class="step-desc">Linking the model to project schedules for 4D simulation, site logistics planning, and construction sequencing visualization.</div>
+        <span class="step-tag">Construction</span>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">06</div>
+        <span class="step-icon">🔑</span>
+        <div class="step-title">Handover & Asset</div>
+        <div class="step-desc">Delivering the as-built model with verified data for Facilities Management, COBie export, and operational lifecycle management.</div>
+        <span class="step-tag">Handover</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Section 2: Software Skills ── -->
+  <section id="software">
+    <div class="section-header fade-in">
+      <span class="section-num">02</span>
+      <h2>Software Skills</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon-box icon-orange">🏢</div>
+          <div>
+            <div class="skill-name">Autodesk Revit</div>
+            <div class="skill-category">BIM Authoring</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Families</span>
+          <span class="skill-tag">Schedules</span>
+          <span class="skill-tag">Sheets</span>
+          <span class="skill-tag">Phasing</span>
+          <span class="skill-tag">Worksets</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon-box icon-blue">🔍</div>
+          <div>
+            <div class="skill-name">Navisworks Manage</div>
+            <div class="skill-category">Clash Detection & Review</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Clash Detective</span>
+          <span class="skill-tag">TimeLiner</span>
+          <span class="skill-tag">Quantification</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon-box icon-red">☁️</div>
+          <div>
+            <div class="skill-name">Autodesk BIM 360 / ACC</div>
+            <div class="skill-category">CDE & Collaboration</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docs</span>
+          <span class="skill-tag">Design Collaboration</span>
+          <span class="skill-tag">Issues</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon-box icon-green">🔧</div>
+          <div>
+            <div class="skill-name">Dynamo</div>
+            <div class="skill-category">Visual Scripting / Automation</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Automation</span>
+          <span class="skill-tag">Data Manipulation</span>
+          <span class="skill-tag">Custom Nodes</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon-box icon-purple">📐</div>
+          <div>
+            <div class="skill-name">AutoCAD</div>
+            <div class="skill-category">2D Drafting & Reference</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">2D Drafting</span>
+          <span class="skill-tag">xRef</span>
+          <span class="skill-tag">PDF Underlay</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon-box icon-teal">🌐</div>
+          <div>
+            <div class="skill-name">Solibri / Trimble Connect</div>
+            <div class="skill-category">Model Checking & Review</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+          <span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Model QA</span>
+          <span class="skill-tag">IFC Review</span>
+          <span class="skill-tag">BCF Issues</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Section 3: Standards & LOD ── -->
+  <section id="standards">
+    <div class="section-header fade-in">
+      <span class="section-num">03</span>
+      <h2>Standards & LOD Knowledge</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- LOD Cards -->
+    <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;" class="fade-in">Level of Development (LOD)</h3>
+
+    <div class="lod-grid fade-in">
+      <div class="lod-card lod100">
+        <div class="lod-level">LOD 100</div>
+        <div class="lod-name">Conceptual</div>
+        <div class="lod-desc">Massing, approximate size and location. Conceptual design intent only.</div>
+      </div>
+      <div class="lod-card lod200">
+        <div class="lod-level">LOD 200</div>
+        <div class="lod-name">Schematic</div>
+        <div class="lod-desc">Approximate quantities, size, shape, location and orientation.</div>
+      </div>
+      <div class="lod-card lod300">
+        <div class="lod-level">LOD 300</div>
+        <div class="lod-name">Detailed</div>
+        <div class="lod-desc">Precise geometry, quantity, size, shape, location and orientation.</div>
+      </div>
+      <div class="lod-card lod350">
+        <div class="lod-level">LOD 350</div>
+        <div class="lod-name">For Construction</div>
+        <div class="lod-desc">Interfaces and interactions with other systems. Construction-ready elements.</div>
+      </div>
+      <div class="lod-card lod400">
+        <div class="lod-level">LOD 400</div>
+        <div class="lod-name">Fabrication</div>
+        <div class="lod-desc">Complete fabrication, assembly, and detailing information included.</div>
+      </div>
+      <div class="lod-card lod500">
+        <div class="lod-level">LOD 500</div>
+        <div class="lod-name">As-Built</div>
+        <div class="lod-desc">Verified, field-confirmed as-constructed conditions for FM handover.</div>
+      </div>
+    </div>
+
+    <!-- Standards -->
+    <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;margin-top:2.5rem;" class="fade-in">Industry Standards & Frameworks</h3>
+
+    <div class="std-grid fade-in">
+      <div class="std-card">
+        <span class="std-badge">ISO 19650</span>
+        <div class="std-content">
+          <div class="std-title">Information Management (ISO 19650)</div>
+          <div class="std-detail">International standard for managing information over the whole life cycle of a built asset using BIM. Parts 1–5 covering concepts, delivery phase, operational phase, and security.</div>
+        </div>
+      </div>
+      <div class="std-card">
+        <span class="std-badge">IFC</span>
+        <div class="std-content">
+          <div class="std-title">Industry Foundation Classes (IFC)</div>
+          <div class="std-detail">Open, neutral data format (ISO 16739) for interoperability. IFC2x3 and IFC4 export/import workflows across authoring and review platforms.</div>
+        </div>
+      </div>
+      <div class="std-card">
+        <span class="std-badge">COBie</span>
+        <div class="std-content">
+          <div class="std-title">Construction Operations Building Information Exchange</div>
+          <div class="std-detail">Structured data schema for handover of asset information to facilities management teams. Linked to Revit schedules and parameters.</div>
+        </div>
+      </div>
+      <div class="std-card">
+        <span class="std-badge">BEP</span>
+        <div class="std-content">
+          <div class="std-title">BIM Execution Plan</div>
+          <div class="std-detail">Project-specific document defining BIM uses, data exchange formats, team responsibilities, model breakdown structure, and quality control procedures.</div>
+        </div>
+      </div>
+      <div class="std-card">
+        <span class="std-badge">CDE</span>
+        <div class="std-content">
+          <div class="std-title">Common Data Environment</div>
+          <div class="std-detail">Centralized platform for sharing and managing project information. Includes WIP, Shared, Published, and Archived container states per ISO 19650.</div>
+        </div>
+      </div>
+      <div class="std-card">
+        <span class="std-badge">Uniclass</span>
+        <div class="std-content">
+          <div class="std-title">Classification System (Uniclass 2015)</div>
+          <div class="std-detail">UK-based hierarchical classification system for the built environment. Applied to objects, spaces, and systems within Revit models and schedules.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>BIM Knowledge & Skills — <a href="index.html">← Return to Portfolio</a></p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
